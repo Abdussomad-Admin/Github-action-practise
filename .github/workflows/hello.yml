@@ -14,4 +14,4 @@ jobs:
         run: ls
 
       - name: Check for app file
-        run: test -f app.js 
+        run: test -f app.js
