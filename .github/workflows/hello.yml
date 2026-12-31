@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
   pull_request:
+
+permissions:
+  contents: read
+
 jobs:
   hello:
     runs-on: ubuntu-latest
@@ -22,3 +26,9 @@ jobs:
       
       - name: Run my code
         run: node app.js
+
+      - name: Install packages
+        run: npm install
+
+      - name: Run tests
+        run: npm test
