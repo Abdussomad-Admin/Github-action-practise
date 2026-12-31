@@ -15,3 +15,6 @@ jobs:
 
       - name: Check for app file
         run: test -f app.js
+      - name: Run my code
+        run: node app.js
+
