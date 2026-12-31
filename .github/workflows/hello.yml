@@ -22,4 +22,3 @@ jobs:
       
       - name: Run my code
         run: node app.js
-
