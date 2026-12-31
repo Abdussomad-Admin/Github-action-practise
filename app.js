@@ -1,1 +1,1 @@
-console.log("I'm Abdussomad");
+console.log("I'm Abdussomad"
