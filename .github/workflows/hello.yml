@@ -12,3 +12,6 @@ jobs:
 
       - name: List my codes
         run: ls
+
+      - name: Check for app file
+        run: test -f app.js
