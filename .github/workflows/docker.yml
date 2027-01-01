@@ -1,0 +1,18 @@
+name: Docker
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t my-app .
+      - name: Start a container
+        run: docker run -d --name web -p 8080:3000 my-app
+      - name: Visit the app
+        run: curl --retry 5 --retry-all-errors http://localhost:8080
+      - name: Show logs
+        if: always()
+        run: docker logs web
