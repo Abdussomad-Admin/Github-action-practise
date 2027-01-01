@@ -1,1 +1,31 @@
-
+name: Terraform
+on: pull_request
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: infra
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Build the image
+        run: docker build -t my-app ..
+      - name: Init
+        run: terraform init
+      - name: Plan
+        run: terraform plan
+      - name: Apply
+        run: terraform apply -auto-approve
+      - name: Visit the app
+        run: curl --retry 5 --retry-all-errors http://localhost:8080
+      - name: Delete the container by hand
+        run: docker rm -f web
+      - name: Plan notices it is gone
+        run: terraform plan
+      - name: Apply brings it back
+        run: terraform apply -auto-approve
+      - name: Destroy
+        run: terraform destroy -auto-approve
